@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños! — 14 de diciembre</title>
+  <style>
+    :root {
+      --bg-top: #fff5e1;
+      --bg-bottom: #ffdcb0;
+      --card-bg: #ffffff;
+      --orange-main: #ff7b00;
+      --orange-deep: #e85d04;
+      --orange-soft: #ffb703;
+      --text-main: #3b2314;
+      --text-muted: #7a4e32;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 44px;
+      overflow-x: hidden;
+    }
+
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      overflow: hidden;
+    }
+
+    .confetti-dot {
+      position: absolute;
+      top: -24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffb703, #ff7b00 70%, #d9480f);
+      box-shadow: 0 2px 6px rgba(232, 93, 4, 0.25);
+      animation: fallDown linear forwards;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) translateX(24px) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 640px;
+      background: var(--card-bg);
+      border: 2px solid #ffe2b8;
+      border-radius: 26px;
+      padding: 24px 20px 30px;
+      box-shadow: 0 14px 32px rgba(232, 93, 4, 0.14);
+      text-align: center;
+    }
+
+    @media (min-width: 600px) {
+      .card {
+        padding: 34px 32px;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff0d6;
+      color: var(--orange-deep);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #ffd394;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 2.7rem);
+      line-height: 1.15;
+      font-weight: 900;
+      color: var(--orange-deep);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      max-width: 520px;
+      margin: 0 auto 20px;
+    }
+
+    .critter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 520px) {
+      .critter-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .critter-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      touch-action: manipulation;
+      background: #fffaf0;
+      border: 2px solid #ffe0b2;
+      border-radius: 20px;
+      padding: 14px 10px;
+      min-height: 118px;
+      cursor: pointer;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .critter-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--orange-main);
+      background: #fff3de;
+    }
+
+    .critter-btn:active {
+      transform: scale(0.96);
+    }
+
+    .critter-btn.active {
+      border-color: var(--orange-deep);
+      background: #ffedd2;
+      box-shadow: 0 6px 14px rgba(232, 93, 4, 0.12);
+    }
+
+    .critter-name {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .critter-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--orange-deep);
+    }
+
+    .reaction-box {
+      background: #fff4e2;
+      border: 1.5px solid #ffd291;
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      appearance: none;
+      -webkit-appearance: none;
+      touch-action: manipulation;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, #ff8c00, #e85d04);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(232, 93, 4, 0.25);
+    }
+
+    .btn-soft {
+      background: #fff3de;
+      color: var(--orange-deep);
+      border: 2px solid #ffc978;
+    }
+
+    details.letter-box {
+      text-align: left;
+      background: #fffaf2;
+      border: 2px dashed var(--orange-soft);
+      border-radius: 20px;
+      padding: 15px 16px;
+      margin-top: 8px;
+    }
+
+    details.letter-box summary {
+      list-style: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      font-weight: 800;
+      color: var(--orange-deep);
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.letter-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .letter-content {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #ffe2b8;
+      line-height: 1.65;
+      font-size: 0.96rem;
+    }
+
+    .letter-content p {
+      margin-bottom: 12px;
+    }
+
+    .poem-quote {
+      background: #fff3e0;
+      border-left: 4px solid var(--orange-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .sign {
+      font-weight: 800;
+      color: var(--orange-deep);
+      text-align: right;
+      margin-bottom: 0 !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="badge">14 de diciembre • ¡Hoy es tu cumpleaños!</div>
+    <h1>¡Feliz Cumpleaños, Marbisita!</h1>
+    <p class="subtitle">
+      Toca cada animalito varias veces para descubrir rimas, versos y frases graciosas con naranjas.
+    </p>
+
+    <div class="critter-grid">
+      <button type="button" class="critter-btn" id="btn-zorro" onclick="selectCritter('zorro')">
+        <svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true">
+          <polygon points="14,26 18,8 29,21" fill="#f77f00"/>
+          <polygon points="17,23 19,12 26,20" fill="#3b2314"/>
+          <polygon points="50,26 46,8 35,21" fill="#f77f00"/>
+          <polygon points="47,23 45,12 38,20" fill="#3b2314"/>
+          <ellipse cx="32" cy="34" rx="20" ry="16" fill="#ff7b00"/>
+          <path d="M14,37 Q32,48 50,37 Q45,50 32,50 Q19,50 14,37 Z" fill="#fff8ee"/>
+          <circle cx="25" cy="32" r="2.6" fill="#2b180e"/>
+          <circle cx="39" cy="32" r="2.6" fill="#2b180e"/>
+          <circle cx="32" cy="40" r="3" fill="#2b180e"/>
+          <circle cx="52" cy="50" r="8" fill="#ff6d00"/>
+          <path d="M52,42 Q55,37 58,40" stroke="#2a9d8f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="critter-name">Zorro</span>
+        <span class="critter-hint">Toca aquí</span>
+      </button>
+
+      <button type="button" class="critter-btn" id="btn-osito" onclick="selectCritter('osito')">
+        <svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="17" cy="18" r="8" fill="#a4643b"/>
+          <circle cx="17" cy="18" r="4.2" fill="#e6b89c"/>
+          <circle cx="47" cy="18" r="8" fill="#a4643b"/>
+          <circle cx="47" cy="18" r="4.2" fill="#e6b89c"/>
+          <circle cx="32" cy="34" r="19" fill="#b57246"/>
+          <ellipse cx="32" cy="39" rx="8" ry="6" fill="#f3d5b5"/>
+          <circle cx="25" cy="31" r="2.5" fill="#2b180e"/>
+          <circle cx="39" cy="31" r="2.5" fill="#2b180e"/>
+          <circle cx="32" cy="37" r="2.8" fill="#2b180e"/>
+          <circle cx="13" cy="50" r="8" fill="#ff7b00"/>
+          <circle cx="11" cy="48" r="2" fill="#ffb703"/>
+        </svg>
+        <span class="critter-name">Osito</span>
+        <span class="critter-hint">Toca aquí</span>
+      </button>
+
+      <button type="button" class="critter-btn" id="btn-conejito" onclick="selectCritter('conejito')">
+        <svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true">
+          <ellipse cx="24" cy="17" rx="5.5" ry="13" fill="#ffffff" stroke="#e5c7a8" stroke-width="2"/>
+          <ellipse cx="24" cy="17" rx="2.5" ry="8" fill="#ffadad"/>
+          <ellipse cx="40" cy="17" rx="5.5" ry="13" fill="#ffffff" stroke="#e5c7a8" stroke-width="2"/>
+          <ellipse cx="40" cy="17" rx="2.5" ry="8" fill="#ffadad"/>
+          <circle cx="32" cy="36" r="17" fill="#ffffff" stroke="#e5c7a8" stroke-width="2"/>
+          <circle cx="26" cy="34" r="2.4" fill="#2b180e"/>
+          <circle cx="38" cy="34" r="2.4" fill="#2b180e"/>
+          <circle cx="32" cy="39" r="2.4" fill="#ff758f"/>
+          <circle cx="51" cy="50" r="8" fill="#ff7b00"/>
+          <path d="M51,42 Q53,38 56,40" stroke="#2a9d8f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="critter-name">Conejito</span>
+        <span class="critter-hint">Toca aquí</span>
+      </button>
+
+      <button type="button" class="critter-btn" id="btn-michi" onclick="selectCritter('michi')">
+        <svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true">
+          <polygon points="15,27 18,11 28,22" fill="#ffa62b"/>
+          <polygon points="49,27 46,11 36,22" fill="#ffa62b"/>
+          <ellipse cx="32" cy="35" rx="19" ry="16" fill="#ffa62b"/>
+          <circle cx="25" cy="33" r="2.5" fill="#2b180e"/>
+          <circle cx="39" cy="33" r="2.5" fill="#2b180e"/>
+          <polygon points="32,37 29,40 35,40" fill="#ff6b6b"/>
+          <line x1="14" y1="36" x2="21" y2="37" stroke="#3b2314" stroke-width="1.6"/>
+          <line x1="14" y1="40" x2="21" y2="40" stroke="#3b2314" stroke-width="1.6"/>
+          <line x1="50" y1="36" x2="43" y2="37" stroke="#3b2314" stroke-width="1.6"/>
+          <line x1="50" y1="40" x2="43" y2="40" stroke="#3b2314" stroke-width="1.6"/>
+          <circle cx="13" cy="50" r="8" fill="#ff7b00"/>
+        </svg>
+        <span class="critter-name">Michi</span>
+        <span class="critter-hint">Toca aquí</span>
+      </button>
+    </div>
+
+    <div class="reaction-box" id="reaction-box" role="status" aria-live="polite">
+      ¡Toca un animalito para leer su mensaje de cumpleaños!
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-orange" onclick="burstOranges()">
+        Lanzar naranjitas
+      </button>
+      <button type="button" class="btn btn-soft" onclick="nextExtraPhrase()">
+        Otra rima o frase
+      </button>
+    </div>
+
+    <details class="letter-box">
+      <summary>
+        <span>Abrir tu carta de cumpleaños (14 de diciembre)</span>
+        <span>+</span>
+      </summary>
+      <div class="letter-content">
+        <div class="poem-quote">
+          "Que nunca falte un verso que alegre la mañana,<br>
+          ni una risa sincera que abra tu ventana,<br>
+          ni un rayo de sol dorado que te diga al pasar:<br>
+          ¡hoy es tu cumpleaños y toca celebrar!"
+        </div>
+        <p>
+          Hoy se celebra tu vida con todo el cariño del mundo. Ojalá este nuevo año te
+          traiga días luminosos, calma para el alma, aventuras lindas y muchísimos
+          motivos para sonreír.
+        </p>
+        <p>
+          Gracias por tu amistad y por ser tan especial. ¡Que pases un 14 de diciembre inolvidable!
+        </p>
+        <p class="sign">Con mucho cariño, feliz cumpleaños.</p>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    var critterMessages = {
+      zorro: [
+        "Zorro Naranja: \"Hoy es 14 de diciembre y el sol sale a celebrar, con naranjas de alegría que no dejan de rodar.\"",
+        "Zorro Naranja: \"Que este nuevo año te traiga risas sin freno, café o jugo bien frío y un corazón sereno.\"",
+        "Zorro Naranja: \"¡Feliz cumple! Prometo no contar los años... solo los buenos momentos y las naranjas que nos comemos.\""
+      ],
+      osito: [
+        "Osito Cítrico: \"Como decía Neruda, el amor y la alegría nacen de la luz; que hoy te abrace la claridad y nunca te falte tu luz.\"",
+        "Osito Cítrico: \"Un abrazo de oso con aroma a naranja dulce: que cada día de este año te sepa a algo bonito.\"",
+        "Osito Cítrico: \"Hoy no se hace dieta, se pide pastel o juguito y se celebra que existes. ¡Felicidades!\""
+      ],
+      conejito: [
+        "Conejito Feliz: \"Que la vida te regale versos cortos, mañanas tibias y tardes donde todo salga a tu favor.\"",
+        "Conejito Feliz: \"Saltito a saltito te traigo una naranja: ¡que tu buen humor siempre le gane a cualquier maña!\"",
+        "Conejito Feliz: \"¡Feliz 14 de diciembre! Si hoy alguien te dice que ya estás grande, dile que es pura envidia.\""
+      ],
+      michi: [
+        "Michi Solar: \"Inspirado en Benedetti: ojalá que hoy y siempre te acompañen las ganas, los sueños y la alegría compartida.\"",
+        "Michi Solar: \"Miau de cumpleaños: dormí 16 horas para desearte un día espectacular. ¡De nada!\"",
+        "Michi Solar: \"Entre siesta, sol y naranjitas, hoy se decreta felicidad absoluta. ¡Feliz vuelta al sol!\""
+      ]
+    };
+
+    var extraPhrases = [
+      "Rima naranja: \"Si la vida te da naranjas, haz jugo, haz fiesta o haz pastel; lo importante es que hoy brilles como un amanecer.\"",
+      "Verso ligero: \"Como decía Antonio Machado, caminante no hay camino, se hace camino al andar... ¡y hoy se camina cantando cumpleaños!\"",
+      "Chiste de cumple: \"¿Qué le dice una naranja a otra? —¡Hoy es 14 de diciembre y nos vamos de fiesta!\"",
+      "Deseo bonito: \"Que este año te abrace con paz, te sorprenda con buenas noticias y te llene de momentos que quieras guardar para siempre.\""
+    ];
+
+    var critterCounts = {
+      zorro: 0,
+      osito: 0,
+      conejito: 0,
+      michi: 0
+    };
+
+    var extraIdx = 0;
+
+    function setActiveCritterButton(key) {
+      var ids = ["btn-zorro", "btn-osito", "btn-conejito", "btn-michi"];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el) {
+          el.className = "critter-btn";
+        }
+      }
+      var activeEl = document.getElementById("btn-" + key);
+      if (activeEl) {
+        activeEl.className = "critter-btn active";
+      }
+    }
+
+    function selectCritter(key) {
+      var list = critterMessages[key];
+      if (!list || list.length === 0) return;
+      var index = critterCounts[key] || 0;
+      var msg = list[index % list.length];
+      critterCounts[key] = index + 1;
+
+      var box = document.getElementById("reaction-box");
+      if (box) {
+        box.textContent = msg;
+      }
+      setActiveCritterButton(key);
+      dropOranges(8);
+    }
+
+    function nextExtraPhrase() {
+      var box = document.getElementById("reaction-box");
+      if (box) {
+        box.textContent = extraPhrases[extraIdx % extraPhrases.length];
+      }
+      extraIdx++;
+      dropOranges(10);
+    }
+
+    function burstOranges() {
+      var box = document.getElementById("reaction-box");
+      if (box) {
+        box.textContent = "¡Lluvia de naranjitas, rimas y buenos deseos para ti hoy 14 de diciembre!";
+      }
+      dropOranges(24);
+    }
+
+    function dropOranges(count) {
+      var layer = document.getElementById("confetti-layer");
+      if (!layer) return;
+      var total = count || 16;
+      for (var i = 0; i < total; i++) {
+        var dot = document.createElement("span");
+        dot.className = "confetti-dot";
+        dot.style.left = Math.random() * 94 + "vw";
+        dot.style.animationDuration = (1.8 + Math.random() * 1.5) + "s";
+        dot.style.animationDelay = (Math.random() * 0.3) + "s";
+        layer.appendChild(dot);
+
+        (function (node) {
+          setTimeout(function () {
+            if (node && node.parentNode) {
+              node.parentNode.removeChild(node);
+            }
+          }, 3600);
+        })(dot);
+      }
+    }
+  </script>
+</body>
+</html>
